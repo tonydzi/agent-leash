@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.5 - 2026-11-28
+
+- **A scorecard you can load as a plugin.** `leash-8-scorecard` is an instructions-only plugin: it
+  carries the eight-point leash scorecard and checklist, and starts no server and runs no code.
+- README: human-first top, then the setup protocol for AI agents; every piece now points at the
+  system map (`SYSTEM.md`).
+
 ## v0.1.4 - 2026-10-02
 
 - **§7.7 gained its sequel: the hole moved into the seam.** The publication gate fixed in v0.1.3
