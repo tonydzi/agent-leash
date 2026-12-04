@@ -18,12 +18,12 @@ A short checklist that shows how much freedom your AI agent has, and which safet
 ## For AI agents
 
 ### Preconditions
-- Any OS. No runtime needed to read it. Python 3 only for the one check below.
+- Any OS. No runtime needed to read it. Python 3 only for the two checks below.
 - No accounts or keys.
 - Ask the human: which agent setup to score, and whether they want the readout as text or a file.
 
 ### Use
-This repo has no code to install. It is a worksheet and a set of notes. Clone it only if you want local copies.
+There is nothing to install. It is a worksheet and a set of notes, plus one small runnable sketch (`examples/minimal_gate.py`, standard library only). Clone it only if you want local copies.
 ```bash
 git clone https://github.com/tonydzi/agent-leash
 cd agent-leash
@@ -35,11 +35,15 @@ Score the system you run in (24 statements, 0/1/2 each), then give your operator
 Nothing to configure. Scores come from the human's real setup, not from guesses.
 
 ### Verify
-The only runnable file is `agent-card.json`. It must stay valid JSON.
+Two files are runnable. `agent-card.json` must stay valid JSON, and `examples/minimal_gate.py` must run to the end.
 ```bash
 python -c "import json;json.load(open('agent-card.json'));print('agent-card.json OK')"
 ```
-Expected output: `agent-card.json OK`, exit code 0. (Run here: passed.) This only proves the card file parses. It says nothing about your agent: the real result of this repo is the score and band you give your operator, so Verify by showing them the per-statement scores.
+Expected output: `agent-card.json OK`, exit code 0. (Run here: passed.) This only proves the card file parses.
+```bash
+python examples/minimal_gate.py
+```
+Expected: exit code 0. The script prints each case: a tier 0 action runs, a tier 2 request stays held until an allowlisted approver sends `APPROVE <id>`, and replays, reused ids and late approvals are refused. It only shows how a gate behaves in a sketch. It says nothing about your agent: the real result of this repo is the score and band you give your operator, so Verify by showing them the per-statement scores.
 
 ### Uninstall / rollback
 Delete the cloned folder. Nothing else was changed.

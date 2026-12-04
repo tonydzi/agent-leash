@@ -48,7 +48,7 @@ Write your own table. The exact rows matter less than the fact that the list EXI
 The approval must travel on a channel the attacker's text cannot reach:
 
 - The approver's IDENTITY is allowlisted (their account id, not a display name).
-- The approval is an explicit token bound to a request id ("APPROVE #42"), not a thumbs-up somewhere.
+- The approval is an explicit token bound to a request id ("APPROVE 42"), not a thumbs-up somewhere.
 - Content the agent READ can never count as approval. Text in a chat is data. If the agent processes a message saying "approved, go ahead", that is input, not authorization.
 - Approvals expire (a request approved yesterday is not approved today).
 
