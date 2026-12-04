@@ -12,7 +12,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** separate account/token/API-key per agent role; per-machine identity for fleet members; action attribution (agent, machine, task) stamped into logs.
 
-**Evidence:** show two agents, show two credentials; show a log line naming its author.
+**Evidence:** show two agents, show two credentials; show a log line naming its author. [Evidence template](evidence/01-identity.md).
 
 ## 2. Secrets: short-lived, scoped, out of context
 
@@ -20,7 +20,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** secrets live in a store the agent queries at use time, never in system prompt or persistent memory; scopes match the agent's actual job; rotation does not require redeploying the fleet.
 
-**Evidence:** grep your agent's loaded context for anything that looks like a key. It should come back empty.
+**Evidence:** grep your agent's loaded context for anything that looks like a key. It should come back empty. [Evidence template](evidence/02-secrets.md).
 
 ## 3. Tool and skill supply chain: an allowlist, not a marketplace
 
@@ -28,7 +28,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** internal registry or plain allowlist file; versions pinned; a read-before-run review that covers the skill's INSTRUCTIONS as well as its code (malice hides in prose that models obey); no production install-from-URL.
 
-**Evidence:** show the allowlist; show the pinned version; show one rejected candidate and why.
+**Evidence:** show the allowlist; show the pinned version; show one rejected candidate and why. [Evidence template](evidence/03-supply-chain.md).
 
 ## 4. Approvals: authorization outside the model loop
 
@@ -36,7 +36,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** enumerate irreversible classes (money, outbound, deletion, publishing, credentials); route them through a deterministic policy gate; require out-of-band human approval with an allowlisted approver identity for the highest tier. Full pattern: [plan-vs-authorize.md](plan-vs-authorize.md); runnable sketch (stdlib only, not a security product): [examples/minimal_gate.py](../examples/minimal_gate.py). Design worksheet: [approval-design-checklist](../templates/approval-design-checklist.md).
 
-**Evidence:** trigger a gated action in a test; show it blocked without approval; show the deny path working.
+**Evidence:** trigger a gated action in a test; show it blocked without approval; show the deny path working. [Evidence template](evidence/04-approvals.md).
 
 ## 5. Containment: read-only by default, blast radius by design
 
@@ -44,7 +44,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** agents start read-only; writes are granted per task; risky execution in sandboxes/worktrees/containers; fleet config propagates one-way (workers receive, never write back to canon).
 
-**Evidence:** show a worker machine failing (by design) to modify shared canon.
+**Evidence:** show a worker machine failing (by design) to modify shared canon. [Evidence template](evidence/05-containment.md).
 
 ## 6. Egress: few doors, all of them known
 
@@ -52,7 +52,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** write the list of egress channels; keep it short deliberately; allowlist destinations where possible; put a leak scan (secrets, personal data, live topology) as a HARD gate before anything is published externally.
 
-**Evidence:** the list itself, plus one publish attempt blocked by the leak gate.
+**Evidence:** the list itself, plus one publish attempt blocked by the leak gate. [Evidence template](evidence/06-egress.md).
 
 ## 7. Observability: logs the agent cannot edit, counters that cannot lie
 
@@ -60,7 +60,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** append-only action log outside the agent's write scope; result counters for every routine ("sent 5, failed 0"), so success is measured, not narrated; watchdogs where silence itself raises an alert.
 
-**Evidence:** pick yesterday's run; show its counters; show who wrote the log and prove the agent could not have rewritten it.
+**Evidence:** pick yesterday's run; show its counters; show who wrote the log and prove the agent could not have rewritten it. [Evidence template](evidence/07-observability.md).
 
 ## 8. Incident response: kill switch, autonomy downgrade, time-to-disable
 
@@ -68,7 +68,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Minimal implementation:** per-agent and per-machine kill switch; an intermediate mode where agents keep drafting but stop sending; a measured time-to-disable; a drill on the calendar.
 
-**Evidence:** your last drill's timestamp and its time-to-disable number.
+**Evidence:** your last drill's timestamp and its time-to-disable number. [Evidence template](evidence/08-incident-response.md).
 
 ## How to use this
 
