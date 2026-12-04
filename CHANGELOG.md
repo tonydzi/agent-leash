@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `examples/minimal_gate.py`: a runnable, stdlib-only sketch of the policy gate from `docs/plan-vs-authorize.md` (tiers, hold, out-of-band approval token with allowlisted approver and expiry). Linked from the README and `docs/leash-8.md`.
+- `examples/minimal_gate.py`: a runnable, stdlib-only sketch of the policy gate from `docs/plan-vs-authorize.md` (tiers, hold, out-of-band approval token with allowlisted approver and expiry). Linked from the README and `docs/leash-8.md`. Thanks @Beehtrix (#7), who fixed #1.
 
 ## v0.1.5 - 2026-11-28
 
