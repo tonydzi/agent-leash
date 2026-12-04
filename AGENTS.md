@@ -5,7 +5,7 @@ Written for AI coding agents, and equally readable by a human contributor. Short
 ## What this repo is
 
 LEASH-8: an 8-domain control model for AI agents that hold delegated authority. **Patterns, not a
-product, and not our live control surfaces.** There is no runnable code here — the deliverables are
+product, and not our live control surfaces.** There is one small runnable teaching sketch (`examples/minimal_gate.py`); the deliverables are
 a scored worksheet, the control model, and two architecture notes.
 
 If you are an agent reading this repo to apply it to your own operator's setup, start at
@@ -18,12 +18,14 @@ If you are an agent reading this repo to apply it to your own operator's setup, 
   keep**. The evidence column is the part that makes it auditable.
 - `docs/plan-vs-authorize.md` — the core pattern: the model plans, a policy gate decides, an
   executor acts. Most of the repo is downstream of this separation.
+- `examples/minimal_gate.py` — runnable sketch of the gate and the out-of-band approval leg (stdlib
+  only, synthetic data, teaching sketch rather than a security product).
 - `templates/approval-design-checklist.md` — designing human approvals for irreversible actions.
 - `docs/a2a-agent-card.md` + `agent-card.json` — reference A2A Agent Card.
 
 ## How to verify a change
 
-Nothing executes, except one file: **`agent-card.json` must stay valid JSON and conform to the A2A
+Almost nothing executes. **`agent-card.json` must stay valid JSON and conform to the A2A
 Agent Card shape** described in `docs/a2a-agent-card.md`.
 
 ```bash

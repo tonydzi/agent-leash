@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `examples/minimal_gate.py`: a runnable, stdlib-only sketch of the policy gate from `docs/plan-vs-authorize.md` (tiers, hold, out-of-band approval token with allowlisted approver and expiry). Linked from the README and `docs/leash-8.md`.
+
 ## v0.1.5 - 2026-11-28
 
 - **A scorecard you can load as a plugin.** `leash-8-scorecard` is an instructions-only plugin: it
