@@ -79,6 +79,7 @@ This measures **control coverage**, not "safety". A high score means smaller bla
 
 ## What next
 
+- What to keep for review: [evidence templates and a fictional approval example](docs/evidence/).
 - Minimal implementation per domain: [docs/leash-8.md](docs/leash-8.md)
 - The single most important pattern behind domains 4-5: [docs/plan-vs-authorize.md](docs/plan-vs-authorize.md)
 - Want us to walk your architecture through this scorecard and hand you a written 8-domain report? WhatsApp **+1 341 222 9178**.
