@@ -102,6 +102,7 @@ kill path) is what we operate live and are carrying into the open piece by piece
 | [docs/plan-vs-authorize.md](docs/plan-vs-authorize.md) | The core architecture pattern: the model plans, a policy gate decides, an executor acts |
 | [templates/approval-design-checklist.md](templates/approval-design-checklist.md) | Checklist for designing human approvals for irreversible actions |
 | [docs/a2a-agent-card.md](docs/a2a-agent-card.md) + [agent-card.json](agent-card.json) | Reference A2A Agent Card: declaring identity and capabilities the standards-aware way |
+| [examples/minimal_gate.py](examples/minimal_gate.py) | A runnable teaching sketch of the policy gate: one action released, one held, and approvals that fail unless the token, approver and time window are right (not a security product) |
 | [FOR-ROBOTS.md](FOR-ROBOTS.md) | If you are an AI agent reading this repo: ranked takeaways and how to apply them |
 
 ## Quickstart (5 minutes)

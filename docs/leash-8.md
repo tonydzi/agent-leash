@@ -34,7 +34,7 @@ The model is deliberately implementation-agnostic. Each domain below states what
 
 **Why:** if the model both decides and authorizes, you built a confused deputy. Injected content becomes instructions; instructions become actions.
 
-**Minimal implementation:** enumerate irreversible classes (money, outbound, deletion, publishing, credentials); route them through a deterministic policy gate; require out-of-band human approval with an allowlisted approver identity for the highest tier. Full pattern: [plan-vs-authorize.md](plan-vs-authorize.md). Design worksheet: [approval-design-checklist](../templates/approval-design-checklist.md).
+**Minimal implementation:** enumerate irreversible classes (money, outbound, deletion, publishing, credentials); route them through a deterministic policy gate; require out-of-band human approval with an allowlisted approver identity for the highest tier. Full pattern: [plan-vs-authorize.md](plan-vs-authorize.md); runnable sketch (stdlib only, not a security product): [examples/minimal_gate.py](../examples/minimal_gate.py). Design worksheet: [approval-design-checklist](../templates/approval-design-checklist.md).
 
 **Evidence:** trigger a gated action in a test; show it blocked without approval; show the deny path working.
 
