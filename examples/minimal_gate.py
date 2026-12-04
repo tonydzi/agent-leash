@@ -11,6 +11,7 @@ What it does not do: authenticate anyone (in real use the approver id comes
 from a separate channel such as a chat account id, never from the agent), persist
 holds, rate-limit, or log. It claims no outcome guarantee; it shows the shape.
 """
+import copy
 import re
 
 # Tier 0: reversible, internal.  1: bounded.  2: money, outbound messages,
@@ -27,16 +28,24 @@ TOKEN = re.compile(r"APPROVE (\d+)")  # bound to one request id
 class Gate:
     def __init__(self, approvers, ttl, clock):
         self.approvers, self.ttl, self.clock = set(approvers), ttl, clock
+        self.seen = set()   # every request id ever submitted: ids are never reused
         self.held = {}      # request id -> (request, time held)
-        self.released = {}  # request id -> the exact request that was approved
+        self.released = {}  # request id -> (exact approved request, deadline)
+
+    def _release(self, req):
+        self.released[req["id"]] = (req, self.clock() + self.ttl)
 
     def decide(self, req):
+        if req["id"] in self.seen:  # a reused id could swap the request a human approved
+            raise ValueError("request id %r already used" % req["id"])
+        self.seen.add(req["id"])
+        req = copy.deepcopy(req)  # snapshot: later edits by the caller change nothing
         # An action class missing from the table defaults to tier 2, not 0.
         tier = TIERS.get(req["action"], 2)
         if tier < 2:
-            self.released[req["id"]] = dict(req)
+            self._release(req)
             return tier, "RELEASED", "tier %d, no approval needed" % tier
-        self.held[req["id"]] = (dict(req), self.clock())
+        self.held[req["id"]] = (req, self.clock())
         return tier, "HELD", "tier 2, waiting for out-of-band approval"
 
     def approve(self, approver_id, text):
@@ -50,19 +59,22 @@ class Gate:
             return False, "approver %r is not on the allowlist" % approver_id
         if rid not in self.held:
             return False, "no held request %d" % rid
-        req, since = self.held[rid]
+        req, since = self.held.pop(rid)  # one use: a replayed token finds nothing
         if self.clock() - since > self.ttl:
-            del self.held[rid]
             return False, "approval window for %d expired" % rid
-        del self.held[rid]  # one use: a replayed token finds nothing
-        self.released[rid] = req
+        self._release(req)
         return True, "token valid, id matches, window open"
 
 
 def execute(gate, req):
-    """Dumb executor: runs only the exact request the gate released."""
-    if gate.released.get(req["id"]) != req:
-        return "REFUSED request %d (not released)" % req["id"]
+    """Dumb executor: runs only the exact request the gate released, once, before
+    the approval expires."""
+    entry = gate.released.get(req["id"])
+    if entry is None or entry[0] != req:  # also refuses a request edited after approval
+        return "REFUSED request %d (not released, or already executed)" % req["id"]
+    del gate.released[req["id"]]
+    if gate.clock() > entry[1]:
+        return "REFUSED request %d (approval expired before execution)" % req["id"]
     return "EXECUTED request %d: %s" % (req["id"], req["action"])
 
 
@@ -92,8 +104,13 @@ def main():
     ok, why = gate.approve("approver-1", "APPROVE 42")
     show("  allowlisted approver, APPROVE 42", "RELEASED: " + why)
     show("  executor", execute(gate, pay))
+    show("  executor again", execute(gate, pay))
     ok, why = gate.approve("approver-1", "APPROVE 42")
     show("  token replayed", "refused: " + why)
+    try:
+        gate.decide(dict(pay, amount=9999))  # same id, different content
+    except ValueError as e:
+        show("  reused id 42", "refused: " + str(e))
 
     other = {"id": 43, "action": "new_unlisted_action"}  # unknown class -> tier 2
     tier, state, why = gate.decide(other)
@@ -101,6 +118,11 @@ def main():
     now[0] = 700  # past the 600 s window: a late approval is not an approval
     ok, why = gate.approve("approver-1", "APPROVE 43")
     show("  valid token, after expiry", "refused: " + why)
+    late = {"id": 44, "action": "send_payment", "amount": 5}
+    gate.decide(late)
+    gate.approve("approver-1", "APPROVE 44")
+    now[0] = 1400  # approved in time, but executed the next "day"
+    show("  approved 44, executed late", execute(gate, late))
     return 0
 
 
