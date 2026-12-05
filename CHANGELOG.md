@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+## v0.1.6 - 2026-12-05
+
 - `examples/minimal_gate.py`: a runnable, stdlib-only sketch of the policy gate from `docs/plan-vs-authorize.md` (tiers, hold, out-of-band approval token with allowlisted approver and expiry). Linked from the README and `docs/leash-8.md`. Thanks @Beehtrix (#7), who fixed #1.
+- `docs/evidence/`: one evidence template per LEASH-8 domain and a fictional approval worksheet, linked from the domain notes and the scorecard. Thanks @MikhailSergeev369 (#8)
 
 ## v0.1.5 - 2026-11-28
 
