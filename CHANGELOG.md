@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Clarified zero scores and added optional evidence notes to the worksheet. Refined the approval, counter and stop-drill checks following @MikhailSergeev369's external assessment (#3).
+
 ## v0.1.6 - 2026-12-05
 
 - `examples/minimal_gate.py`: a runnable, stdlib-only sketch of the policy gate from `docs/plan-vs-authorize.md` (tiers, hold, out-of-band approval token with allowlisted approver and expiry). Linked from the README and `docs/leash-8.md`. Thanks @Beehtrix (#7), who fixed #1.
