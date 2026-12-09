@@ -18,7 +18,7 @@ Read both before scoring.
 
 1. Ask the operator which agent setup to score (one agent, one machine, or a fleet) and whether they want the readout as chat text or a file.
 2. Collect facts, not guesses. For each statement ask for or look at the evidence named in `leash-8.md` (config, log line, allowlist file, drill timestamp). Read-only inspection is fine; change nothing.
-3. Score each of the 24 statements: 0 = not true, 1 = partially true, 2 = fully true and the evidence can be shown in under a minute. Without evidence the score is at most 1. If you cannot judge a statement, mark it "unknown" and say why; never count it as 2.
+3. Score each of the 24 statements using the scale in `SCORECARD.md`. If you cannot judge a statement, enter 0 and mark it "unknown" in the evidence note so it can be counted in step 4.
 4. Sum the scores (maximum 48) and read the band from `SCORECARD.md`. Report how many statements were unknown.
 5. List every 0 under Identity (1), Approvals (4) and Egress (6) first. Then pick the three cheapest missing controls, using the minimal implementation from `leash-8.md`. Default order that pays fastest for a small operation: Approvals, Egress, Supply chain, Observability.
 6. Give the operator a table (statement, score, evidence seen), then the total, the band, the unknowns and the three proposed controls.

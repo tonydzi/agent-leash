@@ -14,7 +14,9 @@ specified routines and a window. See the [domain model](../leash-8.md).
   and actual outcomes.
 - Counters: exact meaning of attempted, accepted, completed and failed; the
   source records and treatment of retries or duplicates. Keep
-  executor reports separate from observations at the destination.
+  executor reports separate from observations at the destination. Compare the
+  counted attempts with an expected-run list sourced upstream of the counter
+  to identify runs that never reached its input.
 - Silence alert: expected reporting interval, alert threshold, watcher identity
   and a stopped-reporter test showing when the alert was received.
 

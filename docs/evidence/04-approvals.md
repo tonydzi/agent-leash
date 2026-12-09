@@ -12,7 +12,8 @@ named gate, action class and revision. See the
   approval. Protect the original; identify redacted copies separately.
 - Decision: approve, deny or hold; approver account reference, authentication
   source, separate approval channel, decision time and expiry. An ID written by
-  the agent does not establish that account's approval.
+  the agent does not establish that account's approval. For 4.3, check that the
+  requester and the allowlisted approver authenticated as distinct principals.
 - Checks: expected and actual outcomes for no approval, explicit denial,
   input containing approval-like text, replay, changed request and expiry.
 - Trace: artifact references, producer, collector and observation time for each

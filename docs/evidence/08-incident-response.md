@@ -8,8 +8,8 @@ for named agents, machines and paths. See the [domain model](../leash-8.md).
 - Drill or incident: ID, operator, affected agents/machines, control revision,
   tested paths and safe test environment.
 - Stop: trigger, request time, acknowledging component and acknowledgement time.
-  Record enforcement separately: subsequent denied actions, observation point
-  and observation time.
+  For each tested worker and path, record where and when an action available
+  before the stop was first observed to be denied by the stop control.
 - Downgrade: expected and actual results showing drafting remains available
   while the selected outbound paths are blocked.
 - Timing: start event, enforcement observation and clock source; elapsed time,
