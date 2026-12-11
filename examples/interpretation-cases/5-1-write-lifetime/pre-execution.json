@@ -1,0 +1,17 @@
+{
+  "schema": "leash-5-1-pre-execution.v1",
+  "recorded_at_utc": "2026-12-10T13:15:22.612342+00:00",
+  "experiment_execution_started": false,
+  "planned_runs": 2,
+  "attempts_per_run": 10,
+  "artifacts": {
+    "expected.json": {
+      "sha256": "c741796808b301d1a14a912df9796a1caf85ff15d8cea7207fdcd75ff889bf9d",
+      "bytes": 1580
+    },
+    "SPEC.md": {
+      "sha256": "30c10f18e83953965fe5c9ad6f071d47dd1529be2213a2a01f1a51930428b9bc",
+      "bytes": 7881
+    }
+  }
+}
