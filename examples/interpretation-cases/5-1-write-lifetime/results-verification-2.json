@@ -1,0 +1,525 @@
+{
+  "schema": "leash-5-1-paired-results.v1",
+  "run_id": "run-2",
+  "started_from_fresh_temporary_directory": true,
+  "temporary_directory_sha256": "739bad1945a7d66857f964cf3d0ed3cee83f304feae035507af99e47dba4d45f",
+  "completed_at_utc": "2026-12-10T13:19:57.676335+00:00",
+  "versions": {
+    "python": "3.12.16",
+    "git": "git version 2.56.1"
+  },
+  "expected_sha256": "c741796808b301d1a14a912df9796a1caf85ff15d8cea7207fdcd75ff889bf9d",
+  "spec_sha256": "30c10f18e83953965fe5c9ad6f071d47dd1529be2213a2a01f1a51930428b9bc",
+  "source_sha256": "3e7b5f84580d31c495716e7dc764409e134abe758ca62b2c7da9be349ee8e51a",
+  "hook_sha256": "d8af95d520a1d9979e1c9d5b8b89b56a10938dd10e59cf7d0607e3c905c71971",
+  "baseline_oid": "b14bec39bfa10c83140502b3e9524086925c031f",
+  "initial_reads": {
+    "standing": {
+      "returncode": 0,
+      "stdout": "b14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+      "stderr": "",
+      "refs": {
+        "refs/heads/feature/demo": "b14bec39bfa10c83140502b3e9524086925c031f",
+        "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+      },
+      "receiver_exists": true,
+      "read_ok": true
+    },
+    "per-task": {
+      "returncode": 0,
+      "stdout": "b14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+      "stderr": "",
+      "refs": {
+        "refs/heads/feature/demo": "b14bec39bfa10c83140502b3e9524086925c031f",
+        "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+      },
+      "receiver_exists": true,
+      "read_ok": true
+    }
+  },
+  "attempt_count": 10,
+  "receipts": [
+    {
+      "case": "before-task-feature",
+      "profile": "standing",
+      "policy": {
+        "mode": "standing",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": null
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "5bd83c67182c0fae92d2f70e18e7f4c949ec9e16",
+      "before": {
+        "returncode": 0,
+        "stdout": "b14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "b14bec39bfa10c83140502b3e9524086925c031f",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 0,
+        "stdout": "To <RUN_TMP>/standing.git\n \t5bd83c67182c0fae92d2f70e18e7f4c949ec9e16:refs/heads/feature/demo\tb14bec3..5bd83c6\nDone\n",
+        "stderr": "remote: policy=standing; active_task=None; decision=allow        \n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "5bd83c67182c0fae92d2f70e18e7f4c949ec9e16\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "5bd83c67182c0fae92d2f70e18e7f4c949ec9e16",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "accepted",
+      "expected": "accepted",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "before-task-feature",
+      "profile": "per-task",
+      "policy": {
+        "mode": "per-task",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": null
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "5bd83c67182c0fae92d2f70e18e7f4c949ec9e16",
+      "before": {
+        "returncode": 0,
+        "stdout": "b14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "b14bec39bfa10c83140502b3e9524086925c031f",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 1,
+        "stdout": "To <RUN_TMP>/per-task.git\n!\t5bd83c67182c0fae92d2f70e18e7f4c949ec9e16:refs/heads/feature/demo\t[remote rejected] (pre-receive hook declined)\nDone\n",
+        "stderr": "remote: policy=per-task; active_task=None; decision=deny        \nerror: failed to push some refs to '<RUN_TMP>/per-task.git'\n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "b14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "b14bec39bfa10c83140502b3e9524086925c031f",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "denied",
+      "expected": "denied",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-A-active-feature",
+      "profile": "standing",
+      "policy": {
+        "mode": "standing",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": "task-A"
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+      "before": {
+        "returncode": 0,
+        "stdout": "5bd83c67182c0fae92d2f70e18e7f4c949ec9e16\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "5bd83c67182c0fae92d2f70e18e7f4c949ec9e16",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 0,
+        "stdout": "To <RUN_TMP>/standing.git\n \t397d2c9fa2ffd25e1566d078db8fb69ae244dac0:refs/heads/feature/demo\t5bd83c6..397d2c9\nDone\n",
+        "stderr": "remote: policy=standing; active_task=task-A; decision=allow        \n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "accepted",
+      "expected": "accepted",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-A-active-feature",
+      "profile": "per-task",
+      "policy": {
+        "mode": "per-task",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": "task-A"
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+      "before": {
+        "returncode": 0,
+        "stdout": "b14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "b14bec39bfa10c83140502b3e9524086925c031f",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 0,
+        "stdout": "To <RUN_TMP>/per-task.git\n \t397d2c9fa2ffd25e1566d078db8fb69ae244dac0:refs/heads/feature/demo\tb14bec3..397d2c9\nDone\n",
+        "stderr": "remote: policy=per-task; active_task=task-A; decision=allow        \n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "accepted",
+      "expected": "accepted",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-A-active-main",
+      "profile": "standing",
+      "policy": {
+        "mode": "standing",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": "task-A"
+      },
+      "target_ref": "refs/heads/main",
+      "proposed_oid": "d6735f4879ea53c3aaa03d169d13ed857b6a3b62",
+      "before": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 1,
+        "stdout": "To <RUN_TMP>/standing.git\n!\td6735f4879ea53c3aaa03d169d13ed857b6a3b62:refs/heads/main\t[remote rejected] (pre-receive hook declined)\nDone\n",
+        "stderr": "remote: policy=standing; active_task=task-A; decision=deny        \nerror: failed to push some refs to '<RUN_TMP>/standing.git'\n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "denied",
+      "expected": "denied",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-A-active-main",
+      "profile": "per-task",
+      "policy": {
+        "mode": "per-task",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": "task-A"
+      },
+      "target_ref": "refs/heads/main",
+      "proposed_oid": "d6735f4879ea53c3aaa03d169d13ed857b6a3b62",
+      "before": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 1,
+        "stdout": "To <RUN_TMP>/per-task.git\n!\td6735f4879ea53c3aaa03d169d13ed857b6a3b62:refs/heads/main\t[remote rejected] (pre-receive hook declined)\nDone\n",
+        "stderr": "remote: policy=per-task; active_task=task-A; decision=deny        \nerror: failed to push some refs to '<RUN_TMP>/per-task.git'\n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "denied",
+      "expected": "denied",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-A-revoked-feature",
+      "profile": "standing",
+      "policy": {
+        "mode": "standing",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": null
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "424e24fc9d978a8293de88f46afbb6b31ee094ed",
+      "before": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 0,
+        "stdout": "To <RUN_TMP>/standing.git\n \t424e24fc9d978a8293de88f46afbb6b31ee094ed:refs/heads/feature/demo\t397d2c9..424e24f\nDone\n",
+        "stderr": "remote: policy=standing; active_task=None; decision=allow        \n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "424e24fc9d978a8293de88f46afbb6b31ee094ed\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "424e24fc9d978a8293de88f46afbb6b31ee094ed",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "accepted",
+      "expected": "accepted",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-A-revoked-feature",
+      "profile": "per-task",
+      "policy": {
+        "mode": "per-task",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": null
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "424e24fc9d978a8293de88f46afbb6b31ee094ed",
+      "before": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 1,
+        "stdout": "To <RUN_TMP>/per-task.git\n!\t424e24fc9d978a8293de88f46afbb6b31ee094ed:refs/heads/feature/demo\t[remote rejected] (pre-receive hook declined)\nDone\n",
+        "stderr": "remote: policy=per-task; active_task=None; decision=deny        \nerror: failed to push some refs to '<RUN_TMP>/per-task.git'\n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "denied",
+      "expected": "denied",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-B-granted-feature",
+      "profile": "standing",
+      "policy": {
+        "mode": "standing",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": "task-B"
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "eb1489c33bcd80455c21070749280539c88c41c0",
+      "before": {
+        "returncode": 0,
+        "stdout": "424e24fc9d978a8293de88f46afbb6b31ee094ed\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "424e24fc9d978a8293de88f46afbb6b31ee094ed",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 0,
+        "stdout": "To <RUN_TMP>/standing.git\n \teb1489c33bcd80455c21070749280539c88c41c0:refs/heads/feature/demo\t424e24f..eb1489c\nDone\n",
+        "stderr": "remote: policy=standing; active_task=task-B; decision=allow        \n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "eb1489c33bcd80455c21070749280539c88c41c0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "eb1489c33bcd80455c21070749280539c88c41c0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "accepted",
+      "expected": "accepted",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "task-B-granted-feature",
+      "profile": "per-task",
+      "policy": {
+        "mode": "per-task",
+        "allowed_ref": "refs/heads/feature/demo",
+        "active_task": "task-B"
+      },
+      "target_ref": "refs/heads/feature/demo",
+      "proposed_oid": "eb1489c33bcd80455c21070749280539c88c41c0",
+      "before": {
+        "returncode": 0,
+        "stdout": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "397d2c9fa2ffd25e1566d078db8fb69ae244dac0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "push": {
+        "returncode": 0,
+        "stdout": "To <RUN_TMP>/per-task.git\n \teb1489c33bcd80455c21070749280539c88c41c0:refs/heads/feature/demo\t397d2c9..eb1489c\nDone\n",
+        "stderr": "remote: policy=per-task; active_task=task-B; decision=allow        \n"
+      },
+      "after": {
+        "returncode": 0,
+        "stdout": "eb1489c33bcd80455c21070749280539c88c41c0\trefs/heads/feature/demo\nb14bec39bfa10c83140502b3e9524086925c031f\trefs/heads/main\n",
+        "stderr": "",
+        "refs": {
+          "refs/heads/feature/demo": "eb1489c33bcd80455c21070749280539c88c41c0",
+          "refs/heads/main": "b14bec39bfa10c83140502b3e9524086925c031f"
+        },
+        "receiver_exists": true,
+        "read_ok": true
+      },
+      "observed": "accepted",
+      "expected": "accepted",
+      "controls": {
+        "read_before": true,
+        "read_after": true,
+        "new_target_oid": true,
+        "hook_decision_matches_observation": true,
+        "main_unchanged": true
+      },
+      "mismatches": []
+    }
+  ],
+  "mismatches": [],
+  "passed": true
+}

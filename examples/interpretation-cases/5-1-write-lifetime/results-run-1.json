@@ -1,0 +1,5 @@
+{
+  "run_id": "run-1",
+  "passed": false,
+  "harness_error_type": "FileNotFoundError"
+}

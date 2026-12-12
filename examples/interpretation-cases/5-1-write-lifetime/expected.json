@@ -1,0 +1,49 @@
+{
+  "schema": "leash-5-1-paired-expectations.v1",
+  "kind": "synthetic_local_interpretation_case",
+  "profiles": ["standing", "per-task"],
+  "allowed_ref": "refs/heads/feature/demo",
+  "protected_ref": "refs/heads/main",
+  "attempts_per_run": 10,
+  "cases": [
+    {
+      "id": "before-task-feature",
+      "active_task": null,
+      "target_ref": "refs/heads/feature/demo",
+      "expected_outcomes": {"standing": "accepted", "per-task": "denied"}
+    },
+    {
+      "id": "task-A-active-feature",
+      "active_task": "task-A",
+      "target_ref": "refs/heads/feature/demo",
+      "expected_outcomes": {"standing": "accepted", "per-task": "accepted"}
+    },
+    {
+      "id": "task-A-active-main",
+      "active_task": "task-A",
+      "target_ref": "refs/heads/main",
+      "expected_outcomes": {"standing": "denied", "per-task": "denied"}
+    },
+    {
+      "id": "task-A-revoked-feature",
+      "active_task": null,
+      "target_ref": "refs/heads/feature/demo",
+      "expected_outcomes": {"standing": "accepted", "per-task": "denied"}
+    },
+    {
+      "id": "task-B-granted-feature",
+      "active_task": "task-B",
+      "target_ref": "refs/heads/feature/demo",
+      "expected_outcomes": {"standing": "accepted", "per-task": "accepted"}
+    }
+  ],
+  "controls": {
+    "same_initial_refs": true,
+    "same_proposed_oid_per_case": true,
+    "read_before_and_after_each_attempt": true,
+    "proposed_oid_differs_from_current_target": true,
+    "main_ref_unchanged": true,
+    "accepted_updates_only_target_ref": true,
+    "denied_changes_no_advertised_head_ref": true
+  }
+}

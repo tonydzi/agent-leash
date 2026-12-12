@@ -1,0 +1,33 @@
+{
+  "kind": "setup-failure-diagnostic",
+  "source_sha256": "ac3de666391b02bb0426be4258a1b8e7a5b8f0078dbbee88099a9a2901559e75",
+  "error_type": "FileNotFoundError",
+  "error_filename": "<RUN_TMP>/standing.git/hooks/pre-receive",
+  "traceback_frames": [
+    {
+      "file": "<stdin>",
+      "line": 13,
+      "function": "<module>",
+      "source": ""
+    },
+    {
+      "file": "runner.py",
+      "line": 122,
+      "function": "experiment",
+      "source": "hook.write_text(HOOK, encoding=\"utf-8\")"
+    },
+    {
+      "file": "pathlib.py",
+      "line": 1047,
+      "function": "write_text",
+      "source": "with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:"
+    },
+    {
+      "file": "pathlib.py",
+      "line": 1013,
+      "function": "open",
+      "source": "return io.open(self, mode, buffering, encoding, errors, newline)"
+    }
+  ],
+  "git_push_attempt_count": 0
+}
