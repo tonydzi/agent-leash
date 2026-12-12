@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+
+## v0.1.7 - 2026-12-12
+
+- **A bounded write-lifetime case for LEASH-8 5.1.** A bounded interpretation case for LEASH-8 item 5.1 (write lifetime), with spec, expected result and checksums. Thanks @MikhailSergeev369 (#11).
 - Clarified zero scores and added optional evidence notes to the worksheet. Refined the approval, counter and stop-drill checks following @MikhailSergeev369's external assessment (#3).
 
 ## v0.1.6 - 2026-12-05
