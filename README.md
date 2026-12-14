@@ -124,7 +124,7 @@ We do NOT claim: "your agents will be secure", "prompt injection solved", or any
 
 ## Versioning and roadmap
 
-**Now — [v0.1.0](https://github.com/tonydzi/agent-leash/releases/tag/v0.1.0).**
+**Now — [the latest release](https://github.com/tonydzi/agent-leash/releases/latest).**
 The LEASH-8 control model, the 24-statement scorecard, the plan-vs-authorize write-up, the
 approval-design checklist and the reference A2A Agent Card.
 
