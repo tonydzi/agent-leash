@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Docs: README links the latest release instead of a pinned tag, FOR-ROBOTS names `claw-consensus` correctly, SUPPORT matches the MIT license. Thanks to @Beehtrix (#12, closes #4).
 
 
 ## v0.1.7 - 2026-12-12
